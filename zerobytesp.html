@@ -1,31 +1,188 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#03080d"><meta name="description" content="ZeroByteSP is an intelligent lossless data-optimisation system in development, designed to complement existing compression infrastructure with exact reconstruction and integrity verification for supported operations."><title>ZeroByteSP | Make Every Byte Work Harder</title><style>
-:root{color-scheme:dark;--bg:#03080d;--panel:#07131d;--panel2:#0a1925;--cyan:#19e7f4;--violet:#9b5cff;--amber:#ffae32;--white:#f3f8fc;--muted:#a8bac7;--line:rgba(25,231,244,.3);--max:1200px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(3,8,13,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:13px;min-width:280px}.brand img{width:55px;height:55px;object-fit:contain;border-radius:8px}.brand-copy{display:flex;flex-direction:column;gap:3px}.brand strong{font-size:1rem;letter-spacing:.02em;line-height:1.2}.brand small{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.2em;line-height:1.2}nav{display:flex;align-items:center;gap:22px;font-size:.9rem;color:#dce8ef}nav a:hover,.active{color:var(--cyan)}.nav-cta{border:1px solid var(--amber);color:#ffd27e;border-radius:30px;padding:9px 16px;white-space:nowrap}
-.hero{position:relative;overflow:hidden;padding:82px 0 76px;background:radial-gradient(ellipse at 78% 45%,rgba(0,174,202,.17),transparent 38%),linear-gradient(115deg,#06121b,#03080d 60%,#100c1c);border-bottom:1px solid rgba(25,231,244,.2)}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 70px,rgba(25,231,244,.025) 71px 72px)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:44px}.eyebrow{color:var(--cyan);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2.65rem,5vw,4.8rem);line-height:1.04;letter-spacing:-.045em;margin:17px 0 20px}.hero h1 span{display:block;color:var(--cyan);text-shadow:0 0 28px rgba(25,231,244,.2)}.lead{max-width:690px;color:#c5d2dc;font-size:1.12rem}.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:9px;font-weight:750;border:1px solid var(--cyan)}.btn.primary{background:var(--cyan);color:#001016;box-shadow:0 0 24px rgba(25,231,244,.18)}.btn.secondary{background:rgba(3,8,13,.45)}.hero-art{position:relative;min-height:340px;display:grid;place-items:center}.orbit{position:absolute;width:min(34vw,370px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(25,231,244,.24);box-shadow:0 0 65px rgba(25,231,244,.12),inset 0 0 55px rgba(155,92,255,.1)}.orbit:before,.orbit:after{content:"";position:absolute;inset:11%;border:1px solid rgba(155,92,255,.35);border-radius:50%;transform:rotate(55deg) scaleX(.45)}.orbit:after{border-color:rgba(255,174,50,.4);transform:rotate(-55deg) scaleX(.45)}.hero-logo{position:relative;width:min(78%,330px);max-height:330px;object-fit:contain;filter:drop-shadow(0 0 28px rgba(25,231,244,.2));border-radius:16px}
-section{padding:68px 0}.section-head{max-width:780px;margin-bottom:30px}.section-head h2{font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.15;margin:9px 0 12px}.section-head p{color:var(--muted);font-size:1.03rem}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.panel{padding:25px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#091a26,#050d15 78%)}.panel h3{margin:0 0 8px;font-size:1.2rem}.panel p{margin:0;color:var(--muted)}.panel .mini{color:var(--cyan);font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-bottom:10px}.panel.amber{border-color:rgba(255,174,50,.48)}.panel.amber .mini{color:#ffc35e}.callout{border-left:2px solid var(--cyan);padding:20px 24px;background:linear-gradient(90deg,rgba(25,231,244,.07),transparent);color:#c5d2dc}.callout.amber{border-color:var(--amber);background:linear-gradient(90deg,rgba(255,174,50,.07),transparent)}.status{display:inline-block;margin-top:15px;padding:5px 11px;border:1px solid rgba(255,174,50,.5);border-radius:30px;color:#ffd27e;font-size:.8rem}.closing{text-align:center;padding:55px 0;background:radial-gradient(ellipse at 50% 100%,rgba(0,174,202,.12),transparent 60%)}.closing h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 10px}.closing p{max-width:700px;margin:0 auto 22px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 0;color:#8fa3b2;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot strong{color:#dce8ef}
-@media(max-width:900px){.nav{flex-wrap:wrap;padding:12px 0}.brand{min-width:0}nav{order:3;width:100%;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.83rem}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:250px}.orbit{width:250px}.grid{grid-template-columns:1fr}}
-@media(max-width:600px){.wrap{width:min(100% - 30px,var(--max))}.brand img{width:46px;height:46px}.brand strong{font-size:.95rem}.nav-cta{font-size:.8rem;padding:8px 12px}.hero{padding:58px 0 46px}.hero-art{min-height:215px}.orbit{width:205px}section{padding:50px 0}.panel{padding:20px}.foot{display:block}.foot span{display:block;margin:6px 0}}
-
-/* Cyber-industrial visual system: CSS/SVG illustration only; no stock photography. */
-:root{--teal:#00c9bd;--glass:rgba(8,25,38,.72)}
-body{background:radial-gradient(ellipse at 12% 5%,rgba(0,201,189,.055),transparent 34%),var(--bg)}
-nav{gap:25px}.nav-dropdown{position:relative}.nav-dropdown summary{list-style:none;cursor:pointer}.nav-dropdown summary::-webkit-details-marker{display:none}.nav-dropdown summary:after{content:"⌄";padding-left:6px;color:var(--cyan)}.dropdown-menu{position:absolute;top:calc(100% + 16px);left:-14px;min-width:165px;padding:8px;border:1px solid rgba(25,231,244,.28);background:rgba(4,13,21,.98);box-shadow:0 14px 34px rgba(0,0,0,.38);display:grid;gap:2px}.dropdown-menu a{padding:9px 11px;border-radius:5px}.dropdown-menu a:hover{background:rgba(25,231,244,.1);color:var(--cyan)}
-.hero{padding:62px 0 112px;background:radial-gradient(ellipse at 24% 50%,rgba(0,201,189,.13),transparent 34%),radial-gradient(ellipse at 77% 48%,rgba(155,92,255,.12),transparent 32%),linear-gradient(115deg,#06121b 0%,#03080d 55%,#0a0b18 100%)}
-.hero:before{content:"";position:absolute;right:0;top:0;width:25%;height:100%;opacity:.28;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(25,231,244,.24) 0 1px,transparent 1px 27px),repeating-linear-gradient(0deg,rgba(25,231,244,.18) 0 1px,transparent 1px 27px);mask-image:linear-gradient(90deg,transparent,#000 35%)}.hero:after{background:repeating-linear-gradient(135deg,transparent 0 58px,rgba(25,231,244,.035) 59px 60px)}
-.hero-grid{grid-template-columns:.92fr 1.08fr;gap:54px}.hero-art{min-height:420px;isolation:isolate}.hero-art:before{content:"";position:absolute;width:min(35vw,390px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 5deg,rgba(25,231,244,.32) 0deg 1deg,transparent 1deg 12deg);mask:radial-gradient(circle,transparent 0 48%,#000 49% 50%,transparent 51%);filter:drop-shadow(0 0 18px rgba(25,231,244,.3));animation:slowspin 48s linear infinite}.hero-art:after{content:"";position:absolute;width:min(30vw,335px);aspect-ratio:1;border:1px solid rgba(255,174,50,.28);border-radius:50%;box-shadow:0 0 45px rgba(155,92,255,.12),inset 0 0 38px rgba(0,201,189,.08)}
-.orbit{width:min(33vw,360px);border-color:rgba(25,231,244,.42);box-shadow:0 0 80px rgba(25,231,244,.16),inset 0 0 65px rgba(155,92,255,.12)}.hero-logo{width:min(76%,320px);max-height:320px;z-index:2;filter:drop-shadow(0 0 32px rgba(25,231,244,.28))}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(2.8rem,5vw,5.1rem)}.hero h1 span{color:var(--cyan)}.hero h1 em{font-style:italic;color:#f3f8fc;text-shadow:0 0 24px rgba(25,231,244,.22)}.lead{max-width:680px}
-.data-wave{position:absolute;left:0;bottom:0;width:100%;height:105px;opacity:.9;pointer-events:none;z-index:1}.data-wave path{fill:none;stroke-width:1.5}.data-wave .wave-cyan{stroke:rgba(25,231,244,.7)}.data-wave .wave-violet{stroke:rgba(155,92,255,.62)}.data-wave .wave-amber{stroke:rgba(255,174,50,.55)}.data-wave circle{fill:var(--cyan);filter:drop-shadow(0 0 5px var(--cyan))}
-.feature-strip{position:relative;z-index:3;margin-top:-37px;padding:0 0 28px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.feature-card{min-height:104px;padding:18px 17px;border:1px solid rgba(25,231,244,.27);border-radius:12px;background:linear-gradient(145deg,rgba(10,30,44,.92),rgba(5,13,22,.94));backdrop-filter:blur(16px);box-shadow:0 12px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)}.feature-card:nth-child(2){border-color:rgba(0,201,189,.38)}.feature-card:nth-child(3){border-color:rgba(155,92,255,.4)}.feature-card:nth-child(4){border-color:rgba(255,174,50,.4)}.feature-index{display:block;color:var(--cyan);font-size:.68rem;letter-spacing:.18em;font-weight:800;margin-bottom:7px}.feature-card:nth-child(3) .feature-index{color:#bd9aff}.feature-card:nth-child(4) .feature-index{color:#ffc35e}.feature-card strong{display:block;font-size:.96rem;color:#f3f8fc}.feature-card small{display:block;margin-top:3px;color:#9fb2c1;font-size:.76rem;line-height:1.4}
-@keyframes slowspin{to{transform:rotate(360deg)}}
-@media(max-width:900px){.hero{padding:55px 0 98px}.hero-grid{grid-template-columns:1fr;gap:8px}.hero-art{grid-row:1;min-height:275px}.hero-art:before{width:260px}.hero-art:after{width:235px}.orbit{width:250px}.hero-copy{grid-row:2}.feature-grid{grid-template-columns:repeat(2,1fr)}.dropdown-menu{left:auto;right:0}}
-@media(max-width:600px){.hero{padding:38px 0 85px}.hero-art{min-height:225px}.hero-art:before{width:205px}.hero-art:after{width:190px}.orbit{width:205px}.hero-logo{width:min(72%,220px)}.feature-strip{margin-top:-25px}.feature-grid{gap:9px}.feature-card{min-height:96px;padding:14px 12px}.feature-card strong{font-size:.88rem}.feature-card small{font-size:.7rem}.data-wave{height:75px}}
-</style></head>
-<body><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="PAHT home"><img src="IMG_4767.png" alt="PAHT logo"><span class="brand-copy"><strong>Pearce AeroFlux Hybrid Technologies</strong><small>PAHT</small></span></a><nav aria-label="Main navigation"><a href="index.html">PAHT Home</a><details class="nav-dropdown"><summary class="active">Platforms</summary><div class="dropdown-menu"><a class="active" href="zerobytesp.html">ZeroByteSP</a><a href="ricaria.html">RicAria</a></div></details><a href="index.html#about">About PAHT</a></nav><a class="nav-cta" href="mailto:stacy@pearceaeroflux.com?subject=ZeroByteSP%20enquiry">Enquiries →</a></div></header>
-<main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">PAHT · Intelligent data optimisation</div><h1>Make every byte <span>work harder.</span></h1><p class="lead">ZeroByteSP is being developed as an intelligent, lossless optimisation layer designed to work alongside existing data infrastructure — seeking to reduce avoidable storage and data-transfer overhead while preserving exact reconstruction for supported operations.</p><div class="actions"><a class="btn primary" href="#approach">Explore the approach →</a><a class="btn secondary" href="#evidence">Development evidence</a></div><span class="status">In active development · Not yet a production-ready service</span></div><div class="hero-art" aria-label="ZeroByteSP visual identity"><div class="orbit"></div><img class="hero-logo" src="CA2D65F4-A644-4C89-8591-9FDF04C271A2.jpeg" alt="ZeroByteSP cyan, violet and amber emblem"></div></div></section>
-<section id="approach"><div class="wrap"><div class="section-head"><div class="eyebrow">The engineering objective</div><h2>Optimise the data. Preserve the original.</h2><p>ZeroByteSP is intended to sit after the compression systems customers already use, adding a further optimisation and verification stage rather than asking them to replace familiar infrastructure.</p></div><div class="grid"><article class="panel"><div class="mini">01 · Complement existing systems</div><h3>Work with established compression</h3><p>The design direction is to complement technologies such as Zstandard and Brotli, retaining customer choice and avoiding a forced replacement of existing data pipelines.</p></article><article class="panel"><div class="mini">02 · Exact recovery</div><h3>Reconstruct and verify</h3><p>For supported operations, the objective is byte-exact reconstruction with independent integrity checks, so an optimisation is not accepted merely because it produces a smaller output.</p></article><article class="panel"><div class="mini">03 · Intelligent selection</div><h3>Choose when optimisation makes sense</h3><p>One adaptive optimisation engine is being developed to assess the data and balance potential size reduction against processing time and resource cost. Some data may not benefit from further processing.</p></article><article class="panel"><div class="mini">04 · Customer control</div><h3>Designed around controlled environments</h3><p>The product direction prioritises customer-controlled deployment options, including private infrastructure and restricted environments. Availability and supported configurations will be stated only when validated.</p></article></div></div></section>
-<section style="background:linear-gradient(180deg,rgba(7,19,29,.15),rgba(7,19,29,.75));border-top:1px solid rgba(25,231,244,.12);border-bottom:1px solid rgba(25,231,244,.12)"><div class="wrap"><div class="section-head"><div class="eyebrow">Where it may help</div><h2>Built for data-intensive infrastructure.</h2><p>Initial research is focused on workloads where storage, movement and processing of large datasets create material infrastructure costs.</p></div><div class="grid"><article class="panel"><h3>Cloud & data infrastructure</h3><p>Object storage, backups, analytics datasets and data-transfer workflows.</p></article><article class="panel"><h3>Enterprise data estates</h3><p>Large internal datasets where exact recovery, operational control and auditability matter.</p></article><article class="panel"><h3>Gaming & development</h3><p>Potential applications in asset pipelines and large project data, subject to workload-specific validation.</p></article><article class="panel"><h3>LiDAR, spatial & 3D</h3><p>Exploratory opportunities involving dense spatial datasets, with performance and compatibility still to be established.</p></article></div></div></section>
-<section id="evidence"><div class="wrap"><div class="section-head"><div class="eyebrow">Evidence & development</div><h2>Measured results, clearly qualified.</h2><p>Compression performance depends on the dataset, its existing encoding and the processing path. A result on one corpus is not a promise of savings on another.</p></div><div class="callout"><strong>Current status:</strong> internal engineering and validation continue across workload coverage, exact restoration, performance, resource use and operational safeguards. Results are not presented here as independently audited or as proof of production readiness.</div><div class="grid" style="margin-top:20px"><article class="panel"><h3>What must be demonstrated</h3><p>Repeatable workload-specific benefits; byte-exact restoration; independent integrity verification; predictable resource use; and clear behaviour when optimisation is not beneficial.</p></article><article class="panel"><h3>What comes before production data</h3><p>Protection, rollback and restoration procedures must be tested, including recovery from interrupted operations, unexpected output and system failure. Customer production data is not accepted until these safeguards are proven.</p></article></div></div></section>
-<section class="closing"><div class="wrap"><div class="eyebrow">A PAHT technology programme</div><h2>Intelligent optimisation. Exactness at the centre.</h2><p>For considered enquiries about ZeroByteSP development and future early access, contact PAHT by email. Availability will follow validation, not precede it.</p><a class="btn primary" href="mailto:stacy@pearceaeroflux.com?subject=ZeroByteSP%20enquiry">Contact PAHT →</a></div></section></main>
-<footer><div class="wrap foot"><span><strong>Pearce AeroFlux Hybrid Technologies Limited</strong></span><span>Registered in England and Wales · Company No. 17285942</span><span><a href="index.html">PAHT Home</a> · <a href="ricaria.html">RicAria</a></span></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02060f">
+<meta name="description" content="ZeroByteSP is an intelligent lossless data-optimisation system in development, designed to complement existing compression infrastructure with exact reconstruction and integrity verification for supported operations.">
+<title>ZeroByteSP | Make Every Byte Work Harder</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f8fc;--muted:#a8bacb;--cyan:#00e5ff;--blue:#27a9ff;--violet:#a36bff;--amber:#ffb84d;--bg:#02060f;--line:rgba(0,229,255,.35);--max:1320px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:30;background:rgba(2,7,16,.9);border-bottom:1px solid rgba(0,229,255,.16);backdrop-filter:blur(22px)}
+.header-row{min-height:82px;display:grid;grid-template-columns:minmax(260px,1fr) auto auto;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:15px;min-width:0}
+.brand img{width:48px;height:48px;object-fit:contain;filter:invert(1) brightness(1.12);mix-blend-mode:screen}
+.brand-divider{height:38px;width:1px;background:linear-gradient(transparent,rgba(0,229,255,.65),transparent)}
+.brand-copy{display:grid;gap:2px;line-height:1.1}
+.brand-copy strong{font-size:.94rem;letter-spacing:.025em}
+.brand-copy small{font-size:.64rem;letter-spacing:.2em;color:#8da6b8;font-weight:800}
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,25px);white-space:nowrap;font-size:.79rem;color:#c3d1dd}
+.desktop-nav a{position:relative;padding:31px 0 28px;transition:color .2s}
+.desktop-nav a:hover,.desktop-nav a.active{color:var(--cyan)}
+.desktop-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:18px;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.contact-pill{justify-self:end;border:1px solid rgba(0,229,255,.55);border-radius:999px;padding:10px 18px;color:#e9fbff;font-size:.82rem;white-space:nowrap;box-shadow:inset 0 0 14px rgba(0,229,255,.04);transition:.2s}
+.contact-pill:hover{background:rgba(0,229,255,.12);box-shadow:0 0 22px rgba(0,229,255,.14)}
+.mobile-menu{display:none;position:relative}
+.mobile-menu summary{list-style:none;cursor:pointer;width:44px;height:44px;border:1px solid rgba(0,229,255,.4);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:1.35rem}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu nav{position:absolute;right:0;top:55px;width:min(82vw,320px);padding:12px;border:1px solid rgba(0,229,255,.25);border-radius:15px;background:rgba(3,11,22,.98);box-shadow:0 22px 60px #000a;display:grid;gap:3px}
+.mobile-menu nav a{padding:12px;border-radius:8px;color:#d9e7f0}
+.mobile-menu nav a:hover,.mobile-menu nav a.active{background:rgba(0,229,255,.09);color:var(--cyan)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;padding:64px 0 112px;background:radial-gradient(ellipse at 28% 45%,rgba(0,157,196,.18),transparent 35%),radial-gradient(ellipse at 72% 46%,rgba(112,58,177,.16),transparent 38%),linear-gradient(112deg,#04101d 0%,#02060f 53%,#050b18 100%);border-bottom:1px solid rgba(0,229,255,.17)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 15% 80%,rgba(0,229,255,.09),transparent 36%),linear-gradient(90deg,transparent 55%,rgba(0,0,0,.18));pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(38px,6vw,90px);min-height:420px}
+.hero-art{position:relative;min-height:420px;display:grid;place-items:center;isolation:isolate}
+.hero-art .halo{position:absolute;width:min(34vw,410px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,229,255,.32);box-shadow:0 0 75px rgba(0,196,255,.15),inset 0 0 70px rgba(0,229,255,.08)}
+.hero-art .halo:before,.hero-art .halo:after{content:"";position:absolute;inset:9%;border:1px solid rgba(163,107,255,.48);border-radius:50%;transform:rotate(48deg) scaleX(.52);box-shadow:0 0 24px rgba(163,107,255,.1)}
+.hero-art .halo:after{inset:17%;border-color:rgba(255,184,77,.42);transform:rotate(-48deg) scaleX(.56)}
+.hero-art .pedestal{position:absolute;bottom:18px;width:min(34vw,420px);height:65px;border-radius:50%;border:1px solid rgba(0,229,255,.62);background:radial-gradient(ellipse,rgba(0,229,255,.17),rgba(0,229,255,.025) 48%,transparent 72%);box-shadow:0 0 34px rgba(0,229,255,.2),inset 0 0 28px rgba(0,229,255,.12);transform:perspective(250px) rotateX(62deg)}
+.hero-art .pedestal:after{content:"";position:absolute;inset:12px 22px;border:1px solid rgba(0,229,255,.42);border-radius:50%}
+.hero-logo{position:relative;z-index:3;width:min(80%,360px);max-height:340px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 22px rgba(0,229,255,.28)) drop-shadow(0 0 45px rgba(120,78,255,.13))}
+.hero-copy{max-width:690px}
+.eyebrow{color:var(--cyan);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:850}
+.hero h1{font-size:clamp(3rem,5.1vw,5.35rem);line-height:1.01;letter-spacing:-.055em;margin:20px 0 23px;font-weight:780}
+.hero h1 .white{color:#f4f8fc;display:block}
+.hero h1 .cyan{color:var(--cyan);display:block;font-style:italic;text-shadow:0 0 28px rgba(0,229,255,.2)}
+.lead{max-width:660px;margin:0;color:#c3d1dd;font-size:1.05rem;line-height:1.8}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:31px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:0 22px;border-radius:999px;font-size:.86rem;font-weight:800;letter-spacing:.01em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{color:#001019;background:linear-gradient(105deg,#00e5ff,#45c8f4 55%,#5de8e0);box-shadow:0 0 25px rgba(0,229,255,.25),inset 0 1px rgba(255,255,255,.55)}
+.btn-secondary{color:#f0f7fc;border:1px solid rgba(202,226,242,.45);background:rgba(5,14,25,.55);backdrop-filter:blur(10px)}
+.btn-secondary:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,229,255,.1)}
+.hero-note{display:inline-flex;align-items:center;gap:9px;margin-top:23px;color:#9db0bf;font-size:.76rem}
+.hero-note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.hero-art svg,.hero-bg-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-bg-art{z-index:0;opacity:.95}
+.circuit{fill:none;stroke-width:1.1;stroke-linecap:round;opacity:.62}
+.circuit.cyan{stroke:#00dff5;filter:drop-shadow(0 0 4px #00cde8)}
+.circuit.violet{stroke:#9b62fa;filter:drop-shadow(0 0 4px #8955ee)}
+.circuit.amber{stroke:#f6ad48;filter:drop-shadow(0 0 4px #e99c3b)}
+.wave{fill:none;stroke-width:1.25;opacity:.5}
+.wave.cyan{stroke:#00dcf6;filter:drop-shadow(0 0 5px #00bfe5)}
+.wave.blue{stroke:#338bff;opacity:.38}
+.wave.violet{stroke:#9a68ff;opacity:.4}
+.rack{position:absolute;right:2%;top:0;width:20%;height:100%;opacity:.25;filter:blur(1.5px);background:repeating-linear-gradient(180deg,transparent 0 14px,rgba(25,54,76,.8) 15px 17px,transparent 18px 54px),repeating-linear-gradient(90deg,transparent 0 16px,rgba(34,74,99,.8) 17px 19px,transparent 20px 68px);mask-image:linear-gradient(90deg,transparent,#000 25%,#000)}
+.rack:before{content:"";position:absolute;inset:10% 12%;background:radial-gradient(circle at 24% 14%,#00e5ff 0 1px,transparent 3px),radial-gradient(circle at 68% 32%,#ffb84d 0 1px,transparent 3px),radial-gradient(circle at 43% 55%,#00e5ff 0 1px,transparent 3px),radial-gradient(circle at 75% 79%,#00e5ff 0 1px,transparent 3px);background-size:100% 100%;filter:drop-shadow(0 0 5px #00dfff)}
+.feature-strip{position:relative;z-index:5;margin-top:-38px;padding-bottom:45px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feature-card{min-height:166px;padding:23px 21px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(10,28,44,.83),rgba(4,12,23,.87));backdrop-filter:blur(18px);box-shadow:0 18px 42px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.055);transition:transform .22s,border-color .22s,box-shadow .22s}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.72);box-shadow:0 18px 45px rgba(0,0,0,.32),0 0 24px rgba(0,229,255,.08)}
+.feature-icon{width:30px;height:30px;margin-bottom:14px;color:var(--cyan);filter:drop-shadow(0 0 6px rgba(0,229,255,.3))}
+.feature-card h2{font-size:1rem;line-height:1.25;margin:0 0 7px;letter-spacing:-.01em}
+.feature-card p{font-size:.81rem;line-height:1.55;color:#9eb2c1;margin:0}
+section.content-section{padding:74px 0}
+.section-head{max-width:790px;margin-bottom:30px}
+.section-head .eyebrow{font-size:.7rem}
+.section-head h2{font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.13;letter-spacing:-.035em;margin:12px 0}
+.section-head p{color:var(--muted);font-size:1rem;max-width:760px}
+.content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{padding:26px;border:1px solid rgba(0,229,255,.19);border-radius:15px;background:linear-gradient(145deg,rgba(9,25,39,.9),rgba(4,11,20,.92))}
+.panel .mini{font-size:.68rem;letter-spacing:.17em;color:var(--cyan);font-weight:850;margin-bottom:10px}
+.panel h3{font-size:1.13rem;margin:0 0 8px}
+.panel p{font-size:.91rem;color:#a9bac8;margin:0}
+.band{border-block:1px solid rgba(0,229,255,.12);background:linear-gradient(180deg,rgba(6,18,31,.25),rgba(6,18,31,.72))}
+.callout{border-left:2px solid var(--cyan);padding:19px 23px;background:linear-gradient(90deg,rgba(0,229,255,.075),transparent);color:#bfced9}
+.callout strong{color:#f3f8fc}
+.status{display:inline-flex;margin-top:16px;padding:5px 11px;border:1px solid rgba(255,184,77,.48);border-radius:999px;color:#ffd28c;font-size:.75rem}
+.closing{text-align:center;padding:66px 0 74px;background:radial-gradient(ellipse at 50% 100%,rgba(0,183,218,.12),transparent 58%)}
+.closing p{max-width:700px;margin:0 auto 23px;color:var(--muted)}
+footer{border-top:1px solid rgba(0,229,255,.16);padding:25px 0;color:#8298a9;font-size:.78rem}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot strong{color:#dce8ef}
+@media(max-width:1120px){.header-row{grid-template-columns:1fr auto;gap:18px}.desktop-nav{display:none}.mobile-menu{display:block}.contact-pill{grid-column:2;grid-row:1;margin-right:58px}.mobile-menu{grid-column:2;grid-row:1;justify-self:end}.hero-grid{gap:35px}.feature-grid{gap:12px}.feature-card{padding:19px 16px}}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}.header-row{min-height:72px}.brand img{width:42px;height:42px}.brand-copy strong{font-size:.8rem}.brand-copy small{font-size:.59rem}.brand-divider{height:32px}.contact-pill{padding:8px 13px;font-size:.75rem;margin-right:54px}.hero{min-height:0;padding:34px 0 78px}.hero-grid{grid-template-columns:1fr;gap:7px}.hero-art{grid-row:1;min-height:245px}.hero-art .halo{width:225px}.hero-art .pedestal{width:250px;height:48px;bottom:6px}.hero-logo{width:220px;max-height:220px}.hero-copy{grid-row:2;text-align:center;margin-inline:auto}.hero h1{font-size:clamp(2.65rem,11vw,4rem);margin:13px 0 15px}.lead{font-size:.94rem;line-height:1.65}.actions{justify-content:center;margin-top:23px}.btn{min-height:46px;padding-inline:17px;font-size:.8rem}.hero-note{margin-top:17px}.feature-strip{margin-top:-25px;padding-bottom:25px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature-card{min-height:145px;padding:17px 14px}.feature-icon{width:27px;height:27px;margin-bottom:10px}.feature-card h2{font-size:.9rem}.feature-card p{font-size:.74rem}.rack{width:28%;opacity:.16}.hero-bg-art{opacity:.68}section.content-section{padding:53px 0}.content-grid{grid-template-columns:1fr}.panel{padding:21px}.closing{padding:52px 0}}
+@media(max-width:420px){.brand{gap:9px}.brand img{width:37px;height:37px}.brand-copy strong{font-size:.72rem}.brand-copy small{font-size:.54rem}.contact-pill{font-size:.69rem;padding:7px 10px;margin-right:49px}.mobile-menu summary{width:39px;height:39px}.hero-art{min-height:215px}.hero-art .halo{width:195px}.hero-art .pedestal{width:215px}.hero-logo{width:190px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}.feature-icon{grid-row:1 / span 2;margin:0}.feature-card h2{margin:0 0 3px}.feature-card p{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="PAHT parent brand home">
+      <img src="IMG_4767.png" alt="Pearce AeroFlux Hybrid Technologies logo">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-copy"><strong>Pearce AeroFlux Hybrid Technologies</strong><small>PAHT PARENT BRAND</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="ricaria.html">RicAria Core Series</a>
+      <a class="active" aria-current="page" href="zerobytesp.html">ZeroByteSP</a>
+      <a href="index.html#technologies">Technologies</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="index.html#about">About PAHT</a>
+    </nav>
+    <a class="contact-pill" href="mailto:stacy@pearceaeroflux.com?subject=ZeroByteSP%20enquiry">Contact&nbsp; →</a>
+    <details class="mobile-menu">
+      <summary aria-label="Open navigation menu">☰</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Home</a><a href="ricaria.html">RicAria Core Series</a><a class="active" aria-current="page" href="zerobytesp.html">ZeroByteSP</a><a href="index.html#technologies">Technologies</a><a href="index.html#solutions">Solutions</a><a href="index.html#about">About PAHT</a><a href="mailto:stacy@pearceaeroflux.com?subject=ZeroByteSP%20enquiry">Contact PAHT →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="rack" aria-hidden="true"></div>
+  <svg class="hero-bg-art" viewBox="0 0 1440 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="circuit cyan"><path d="M-40 90H170l42 42h120l42 42h90M-30 120h150l60 60h145l30 30h100M-20 360h160l55-55h120l42-42h115M-20 405h210l40-40h120l48-48h90M20 530h170l52-52h110l38-38h130"/><path d="M90 0v80l55 55v80M240 0v58l42 42v40M20 250h90l42 42v70M330 0v70l38 38v58"/></g>
+    <g class="circuit violet"><path d="M-30 170h115l55 55h95l45 45h85M-20 465h115l55-55h105l42-42h100M120 650v-95l48-48v-80M385 0v48l50 50v60"/></g>
+    <g class="circuit amber"><path d="M-20 220h70l45 45h110l45 45h95M-20 575h145l45-45h90l45-45h85M180 0v35l38 38v42"/></g>
+    <g class="wave cyan"><path d="M0 510C170 430 230 600 390 520S650 430 810 510s270 95 630-10"/><path d="M0 550C180 470 245 635 420 555S650 470 820 550s300 90 620-15"/><path d="M0 590C170 520 280 665 440 585S660 505 830 590s300 70 610-20"/></g>
+    <g class="wave blue"><path d="M0 535C180 460 260 620 430 535S670 465 840 535s310 100 600-8"/><path d="M0 615C180 540 270 680 450 610S670 535 850 610s310 70 590-18"/></g>
+    <g class="wave violet"><path d="M0 565C170 490 270 650 445 565S675 490 850 565s300 80 590-10"/></g>
+    <g fill="#00e5ff" opacity=".8"><circle cx="175" cy="508" r="2"/><circle cx="288" cy="558" r="1.8"/><circle cx="470" cy="501" r="2"/><circle cx="675" cy="545" r="1.7"/><circle cx="1010" cy="520" r="2"/><circle cx="1250" cy="548" r="1.8"/></g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-art" aria-label="ZeroByteSP emblem floating above a luminous cyan halo">
+      <div class="halo"></div><div class="pedestal"></div>
+      <img class="hero-logo" src="CA2D65F4-A644-4C89-8591-9FDF04C271A2.jpeg" alt="ZeroByteSP cyan, violet and amber emblem">
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">PAHT · Intelligent data optimisation</div>
+      <h1><span class="white">Make every byte</span><span class="cyan">work harder.</span></h1>
+      <p class="lead">Intelligent, adaptive, lossless data optimisation. Verified optimisation with exact reconstruction for supported operations.</p>
+      <div class="actions"><a class="btn btn-primary" href="#approach">Explore ZeroByteSP&nbsp; →</a><a class="btn btn-secondary" href="#approach">View Technology&nbsp; →</a></div>
+      <div class="hero-note">In active development · Not yet a production-ready service</div>
+    </div>
+  </div>
+</section>
+<div class="feature-strip"><div class="wrap feature-grid">
+  <article class="feature-card"><svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 25V7m0 18h23M10 21l5-6 4 3 7-10"/><path d="M21 8h5v5"/></svg><h2>Higher Efficiency</h2><p>Do more with less data.</p></article>
+  <article class="feature-card"><svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l10 4v8c0 6.5-4.3 10.8-10 14-5.7-3.2-10-7.5-10-14V7z"/><path d="M10.5 16l3.7 3.7 7.5-8"/></svg><h2>Lossless &amp; Exact</h2><p>Verified optimisation with exact reconstruction.</p></article>
+  <article class="feature-card"><svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 5v5m0 12v5M5 16h5m12 0h5M11 11l3 3m4 4 3 3m0-10-3 3m-4 4-3 3"/></svg><h2>Adaptive by Design</h2><p>Intelligently optimises across supported operations.</p></article>
+  <article class="feature-card"><svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l10-5 10 5v8c0 6-4 10-10 13C10 26 6 22 6 16z"/><path d="M11 16l3.3 3.3L21.5 12"/></svg><h2>Verified &amp; Trusted</h2><p>Engineered for enterprise assurance.</p></article>
+</div></div>
+<section class="content-section" id="approach"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The engineering objective</div><h2>Optimise the data. Preserve the original.</h2><p>ZeroByteSP is intended to sit after the compression systems customers already use, adding a further optimisation and verification stage rather than asking them to replace familiar infrastructure.</p></div>
+  <div class="content-grid">
+    <article class="panel"><div class="mini">01 · Complement existing systems</div><h3>Work with established compression</h3><p>The design direction is to complement technologies such as Zstandard and Brotli, retaining customer choice and avoiding a forced replacement of existing data pipelines.</p></article>
+    <article class="panel"><div class="mini">02 · Exact recovery</div><h3>Reconstruct and verify</h3><p>For supported operations, the objective is byte-exact reconstruction with independent integrity checks, so an optimisation is not accepted merely because it produces a smaller output.</p></article>
+    <article class="panel"><div class="mini">03 · Intelligent selection</div><h3>Choose when optimisation makes sense</h3><p>One adaptive optimisation engine is being developed to assess the data and balance potential size reduction against processing time and resource cost. Some data may not benefit from further processing.</p></article>
+    <article class="panel"><div class="mini">04 · Customer control</div><h3>Designed around controlled environments</h3><p>The product direction prioritises customer-controlled deployment options, including private infrastructure and restricted environments. Availability and supported configurations will be stated only when validated.</p></article>
+  </div>
+</div></section>
+<section class="content-section band" id="solutions"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Where it may help</div><h2>Built for data-intensive infrastructure.</h2><p>Initial research is focused on workloads where storage, movement and processing of large datasets create material infrastructure costs.</p></div>
+  <div class="content-grid">
+    <article class="panel"><h3>Cloud &amp; data infrastructure</h3><p>Object storage, backups, analytics datasets and data-transfer workflows.</p></article>
+    <article class="panel"><h3>Enterprise data estates</h3><p>Large internal datasets where exact recovery, operational control and auditability matter.</p></article>
+    <article class="panel"><h3>Gaming &amp; development</h3><p>Potential applications in asset pipelines and large project data, subject to workload-specific validation.</p></article>
+    <article class="panel"><h3>LiDAR, spatial &amp; 3D</h3><p>Exploratory opportunities involving dense spatial datasets, with performance and compatibility still to be established.</p></article>
+  </div>
+</div></section>
+<section class="content-section" id="evidence"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Evidence &amp; development</div><h2>Measured results, clearly qualified.</h2><p>Compression performance depends on the dataset, its existing encoding and the processing path. A result on one corpus is not a promise of savings on another.</p></div>
+  <div class="callout"><strong>Current status:</strong> internal engineering and validation continue across workload coverage, exact restoration, performance, resource use and operational safeguards. Results are not presented here as independently audited or as proof of production readiness.</div>
+  <div class="content-grid" style="margin-top:20px"><article class="panel"><h3>What must be demonstrated</h3><p>Repeatable workload-specific benefits; byte-exact restoration; independent integrity verification; predictable resource use; and clear behaviour when optimisation is not beneficial.</p></article><article class="panel"><h3>What comes before production data</h3><p>Protection, rollback and restoration procedures must be tested, including recovery from interrupted operations, unexpected output and system failure. Customer production data is not accepted until these safeguards are proven.</p></article></div>
+</div></section>
+<section class="closing" id="about"><div class="wrap"><div class="eyebrow">A PAHT technology programme</div><h2>Intelligent optimisation. Exactness at the centre.</h2><p>For considered enquiries about ZeroByteSP development and future early access, contact PAHT by email. Availability will follow validation, not precede it.</p><a class="btn btn-primary" href="mailto:stacy@pearceaeroflux.com?subject=ZeroByteSP%20enquiry">Contact PAHT&nbsp; →</a></div></section>
+</main>
+<footer><div class="wrap foot"><span><strong>Pearce AeroFlux Hybrid Technologies Limited</strong></span><span>Registered in England and Wales · Company No. 17285942</span><span><a href="index.html">PAHT Home</a> · <a href="ricaria.html">RicAria</a></span></div></footer>
+</body>
+</html>
