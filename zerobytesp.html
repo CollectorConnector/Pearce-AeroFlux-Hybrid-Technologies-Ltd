@@ -99,6 +99,29 @@ footer{border-top:1px solid rgba(0,229,255,.16);padding:25px 0;color:#8298a9;fon
 @media(max-width:760px){.wrap{width:calc(100% - 34px)}.header-row{min-height:72px}.brand img{width:42px;height:42px}.brand-copy strong{font-size:.8rem}.brand-copy small{font-size:.59rem}.brand-divider{height:32px}.contact-pill{padding:8px 13px;font-size:.75rem;margin-right:54px}.hero{min-height:0;padding:34px 0 78px}.hero-grid{grid-template-columns:1fr;gap:7px}.hero-art{grid-row:1;min-height:245px}.hero-art .halo{width:225px}.hero-art .pedestal{width:250px;height:48px;bottom:6px}.hero-logo{width:220px;max-height:220px}.hero-copy{grid-row:2;text-align:center;margin-inline:auto}.hero h1{font-size:clamp(2.65rem,11vw,4rem);margin:13px 0 15px}.lead{font-size:.94rem;line-height:1.65}.actions{justify-content:center;margin-top:23px}.btn{min-height:46px;padding-inline:17px;font-size:.8rem}.hero-note{margin-top:17px}.feature-strip{margin-top:-25px;padding-bottom:25px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature-card{min-height:145px;padding:17px 14px}.feature-icon{width:27px;height:27px;margin-bottom:10px}.feature-card h2{font-size:.9rem}.feature-card p{font-size:.74rem}.rack{width:28%;opacity:.16}.hero-bg-art{opacity:.68}section.content-section{padding:53px 0}.content-grid{grid-template-columns:1fr}.panel{padding:21px}.closing{padding:52px 0}}
 @media(max-width:420px){.brand{gap:9px}.brand img{width:37px;height:37px}.brand-copy strong{font-size:.72rem}.brand-copy small{font-size:.54rem}.contact-pill{font-size:.69rem;padding:7px 10px;margin-right:49px}.mobile-menu summary{width:39px;height:39px}.hero-art{min-height:215px}.hero-art .halo{width:195px}.hero-art .pedestal{width:215px}.hero-logo{width:190px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}.feature-icon{grid-row:1 / span 2;margin:0}.feature-card h2{margin:0 0 3px}.feature-card p{grid-column:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+ 
+/* Three core markets */
+.market-section{padding:76px 0 82px;border-block:1px solid rgba(0,229,255,.16);background:linear-gradient(180deg,rgba(6,18,31,.5),rgba(3,9,17,.3))}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.market-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(0,229,255,.25);border-radius:18px;background:linear-gradient(150deg,rgba(9,27,42,.97),rgba(4,11,20,.98));box-shadow:0 20px 55px rgba(0,0,0,.28);transition:transform .2s,border-color .2s}
+.market-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.62)}
+.market-image{position:relative;height:215px;overflow:hidden;background:#07131d}
+.market-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(2,8,13,.55))}
+.market-image img{width:100%;height:100%;display:block;object-fit:cover}
+.market-image>span{position:absolute;z-index:1;top:14px;left:15px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(0,229,255,.6);border-radius:50%;background:rgba(2,9,15,.8);color:#a8faff;font-weight:850}
+.market-copy{display:flex;flex:1;flex-direction:column;padding:22px}
+.market-copy .eyebrow{font-size:.65rem;letter-spacing:.14em}
+.market-copy h3{font-size:1.25rem;line-height:1.2;margin:12px 0}
+.market-copy>p{font-size:.87rem;color:#afc2ce}
+.market-tags{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 16px}
+.market-tags span{border:1px solid rgba(0,229,255,.23);border-radius:99px;padding:5px 9px;background:rgba(0,229,255,.05);color:#c9f7fb;font-size:.7rem}
+.market-copy .market-status{margin-top:auto;padding-top:13px;border-top:1px solid rgba(0,229,255,.14);font-size:.75rem;color:#a8f0df}
+.market-copy .market-status.research{color:#d2b9ff}
+.market-footnote{margin-top:22px;padding:15px 18px;border:1px solid rgba(163,107,255,.25);border-radius:12px;background:rgba(34,17,54,.22);color:#c9bfd9;font-size:.8rem;text-align:center}
+.market-footnote small{display:block;margin-top:8px;color:#91a5b4;font-size:.68rem}
+.market-footnote a{color:#9feaf0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.market-grid{grid-template-columns:1fr 1fr}.market-card:last-child{grid-column:1/-1}.market-card:last-child .market-image{height:250px}}
+@media(max-width:620px){.market-section{padding:52px 0 58px}.market-grid{grid-template-columns:1fr;gap:14px}.market-card:last-child{grid-column:auto}.market-image,.market-card:last-child .market-image{height:205px}.market-copy{padding:19px}}
 </style>
 </head>
 <body>
@@ -167,14 +190,14 @@ footer{border-top:1px solid rgba(0,229,255,.16);padding:25px 0;color:#8298a9;fon
     <article class="panel"><div class="mini">04 · Customer control</div><h3>Designed around controlled environments</h3><p>The product direction prioritises customer-controlled deployment options, including private infrastructure and restricted environments. Availability and supported configurations will be stated only when validated.</p></article>
   </div>
 </div></section>
-<section class="content-section band" id="solutions"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Where it may help</div><h2>Built for data-intensive infrastructure.</h2><p>Initial research is focused on workloads where storage, movement and processing of large datasets create material infrastructure costs.</p></div>
-  <div class="content-grid">
-    <article class="panel"><h3>Cloud &amp; data infrastructure</h3><p>Object storage, backups, analytics datasets and data-transfer workflows.</p></article>
-    <article class="panel"><h3>Enterprise data estates</h3><p>Large internal datasets where exact recovery, operational control and auditability matter.</p></article>
-    <article class="panel"><h3>Gaming &amp; development</h3><p>Potential applications in asset pipelines and large project data, subject to workload-specific validation.</p></article>
-    <article class="panel"><h3>LiDAR, spatial &amp; 3D</h3><p>Exploratory opportunities involving dense spatial datasets, with performance and compatibility still to be established.</p></article>
+<section class="market-section" id="solutions"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Three core markets</div><h2>One intelligent engine. Three worlds of data.</h2><p>ZeroByteSP is being developed around one shared optimisation core, with specialist application adapters for the formats and workflows each market needs.</p></div>
+  <div class="market-grid">
+    <article class="market-card"><div class="market-image"><img src="https://images.unsplash.com/photo-1775519520461-6b6e068d9250?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1600" alt="Blue-lit server racks and data-centre infrastructure" loading="lazy" decoding="async"><span>01</span></div><div class="market-copy"><div class="eyebrow">Cloud &amp; data infrastructure</div><h3>Make data infrastructure more efficient.</h3><p>Optimise supported database, storage, backup and analytics workloads while measuring results against the customer's existing compression baseline.</p><div class="market-tags"><span>Parquet</span><span>Databases</span><span>Storage</span><span>Analytics</span></div><p class="market-status">Current evidence is strongest in selected Parquet workloads. Results vary by dataset.</p></div></article>
+    <article class="market-card"><div class="market-image"><img src="https://images.unsplash.com/photo-1734324928850-7f6d572e3c8b?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1600" alt="Holographic purple video-game controllers representing gaming and interactive 3D content" loading="lazy" decoding="async"><span>02</span></div><div class="market-copy"><div class="eyebrow">Gaming &amp; game development</div><h3>Help game assets work harder.</h3><p>Develop lossless optimisation for game-development data and supported assets, with exact reconstruction—not destructive simplification—as a guiding requirement.</p><div class="market-tags"><span>Game assets</span><span>Textures</span><span>Meshes</span><span>Build data</span></div><p class="market-status research">Specialist capability in development and validation. No commercial performance claim yet.</p></div></article>
+    <article class="market-card"><div class="market-image"><img src="https://laorizont.ro/cdn/shop/files/Plus_valoare_La_Orizont.jpg?v=1755765255&amp;width=1600" alt="Colour-coded 3D LiDAR point-cloud scan of an urban street and surrounding buildings" loading="lazy" decoding="async"><span>03</span></div><div class="market-copy"><div class="eyebrow">LiDAR, spatial &amp; 3D</div><h3>Make spatial data more manageable.</h3><p>Develop format-aware optimisation for point clouds, spatial datasets and 3D information while preserving source information exactly where lossless processing is supported.</p><div class="market-tags"><span>LAS / LAZ</span><span>PLY</span><span>COPC</span><span>Point clouds</span></div><p class="market-status research">Specialist capability in development. Format support and exact reconstruction require validation.</p></div></article>
   </div>
+  <p class="market-footnote">One shared optimisation engine. Market-specific adapters. Exactness and measured customer value remain the acceptance criteria.<br><small>Illustrative imagery: <a href="https://unsplash.com/photos/two-server-racks-filled-with-electronic-components-and-wires-k27hkqXuveo" target="_blank" rel="noopener noreferrer">Eric Stoynov / Unsplash</a> · <a href="https://unsplash.com/photos/a-pair-of-holographic-video-game-controllers-flying-through-the-air-O71ic-_zmSU" target="_blank" rel="noopener noreferrer">Diego PH / Unsplash</a> · <a href="https://laorizont.ro/" target="_blank" rel="noopener noreferrer">La Orizont</a>.</small></p>
 </div></section>
 <section class="content-section" id="evidence"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Evidence &amp; development</div><h2>Measured results, clearly qualified.</h2><p>Compression performance depends on the dataset, its existing encoding and the processing path. A result on one corpus is not a promise of savings on another.</p></div>
